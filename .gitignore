@@ -1,0 +1,39 @@
+# Dependencies and builds
+browser/node_modules/
+browser/dist/
+browser/dist-ssr/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Restricted source data and generated admission-level artifacts
+data/restricted/*
+!data/restricted/README.md
+verification/restricted/generated/
+analysis/generated/
+scenario/generated/
+qc/results/
+simulation/results/reproduced/
+*.xlsx
+*.xls
+*.npy
+*.npz
+
+# Local exports and browser-local data must not be committed
+*cwp-qc-panel-results*.csv
+*cwp-pneumonia-prediction*.csv
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+*.local
+
+# Editors and logs
+.vscode/
+.idea/
+.DS_Store
+*.log
