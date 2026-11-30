@@ -1,0 +1,48 @@
+{
+  "model": "Logistic",
+  "AP": 0.38079979231516264,
+  "ROC_AUC": 0.7143986013986013,
+  "Brier": 0.1336772287362427,
+  "details": [
+    {
+      "fold": 1,
+      "inner_AP": 0.530340644237684,
+      "best_params": {
+        "model__C": 0.001992020340154369,
+        "model__class_weight": "balanced"
+      }
+    },
+    {
+      "fold": 2,
+      "inner_AP": 0.5185478832361436,
+      "best_params": {
+        "model__C": 0.08957158545374039,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 3,
+      "inner_AP": 0.46400349536431396,
+      "best_params": {
+        "model__C": 0.1024305570010083,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 4,
+      "inner_AP": 0.4230262147647627,
+      "best_params": {
+        "model__C": 0.045930458114168064,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 5,
+      "inner_AP": 0.4722848617019413,
+      "best_params": {
+        "model__C": 0.001028529371200933,
+        "model__class_weight": null
+      }
+    }
+  ]
+}

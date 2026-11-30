@@ -1,0 +1,11 @@
+{
+  "cases": 1446,
+  "qcLevels": 16,
+  "shapCases": 20,
+  "maxShapAdditivityError": 1.1546319456101628e-14,
+  "maxShapReferenceDifference": 8.881784197001252e-16,
+  "elapsedSeconds": 0.622,
+  "maxRiskScoreDifference": 1.1102230246251565e-16,
+  "maxRiskScoreDifferenceIndex": 1394,
+  "maxQcRiskScoreDifference": 1.1102230246251565e-16
+}

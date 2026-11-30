@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "cases": 20,
+  "qcLevels": 16,
+  "syntheticProbes": 4,
+  "maxRiskScoreDifference": 2.7755575615628914e-17,
+  "maxRiskCase": "QC13",
+  "maxQcRiskDifference": 2.7755575615628914e-17,
+  "shapCases": 20,
+  "maxShapAdditivityError": 2.7533531010703882e-14,
+  "maxShapReferenceDifference": 8.881784197001252e-16,
+  "maxShapCase": "QC01",
+  "numericalTolerance": 1e-12,
+  "elapsedSeconds": 0.249
+}

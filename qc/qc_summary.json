@@ -1,0 +1,45 @@
+{
+  "tolerance": 1e-06,
+  "model_sha256": "29d132b4d68ae3d9048011f4583cfc874e6654250a53714dea1bd20baaa2c5da",
+  "repeat_max_abs_deviation": 0.0,
+  "uncontrolled_refit": {
+    "affected_levels": 16,
+    "affected_ids": [
+      "QC01",
+      "QC02",
+      "QC03",
+      "QC04",
+      "QC05",
+      "QC06",
+      "QC07",
+      "QC08",
+      "QC09",
+      "QC10",
+      "QC11",
+      "QC12",
+      "QC13",
+      "QC14",
+      "QC15",
+      "QC16"
+    ],
+    "max_abs_deviation": 0.9437863474400746,
+    "classification_flips": 2,
+    "flip_ids": [
+      "QC04",
+      "QC06"
+    ]
+  },
+  "days": 90,
+  "baseline_days_in_control": 83,
+  "incident_days_detected": 7,
+  "incident_days": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72
+  ],
+  "revision_note": "Revised deterministic 90-day simulation retaining only the verified uncontrolled-refit incident; all other daily observations fixed to locked reference targets."
+}

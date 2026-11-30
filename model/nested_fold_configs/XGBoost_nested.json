@@ -1,0 +1,78 @@
+{
+  "model": "XGBoost",
+  "AP": 0.5115266830892384,
+  "ROC_AUC": 0.794888111888112,
+  "Brier": 0.08616346600306703,
+  "details": [
+    {
+      "fold": 1,
+      "inner_AP": 0.5886456200323986,
+      "best_params": {
+        "subsample": 1.0,
+        "scale_pos_weight": 5,
+        "reg_lambda": 5,
+        "n_estimators": 600,
+        "min_child_weight": 1,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "colsample_bytree": 1.0
+      }
+    },
+    {
+      "fold": 2,
+      "inner_AP": 0.5797992609688482,
+      "best_params": {
+        "subsample": 0.8,
+        "scale_pos_weight": 10,
+        "reg_lambda": 10,
+        "n_estimators": 200,
+        "min_child_weight": 1,
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.7
+      }
+    },
+    {
+      "fold": 3,
+      "inner_AP": 0.533625613960106,
+      "best_params": {
+        "subsample": 1.0,
+        "scale_pos_weight": 1,
+        "reg_lambda": 10,
+        "n_estimators": 600,
+        "min_child_weight": 1,
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.7
+      }
+    },
+    {
+      "fold": 4,
+      "inner_AP": 0.5119265335647196,
+      "best_params": {
+        "subsample": 1.0,
+        "scale_pos_weight": 5,
+        "reg_lambda": 10,
+        "n_estimators": 200,
+        "min_child_weight": 1,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.9
+      }
+    },
+    {
+      "fold": 5,
+      "inner_AP": 0.5485095256940259,
+      "best_params": {
+        "subsample": 0.8,
+        "scale_pos_weight": 1,
+        "reg_lambda": 5,
+        "n_estimators": 600,
+        "min_child_weight": 1,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.7
+      }
+    }
+  ]
+}

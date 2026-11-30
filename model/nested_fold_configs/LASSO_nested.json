@@ -1,0 +1,48 @@
+{
+  "model": "LASSO",
+  "AP": 0.40898589552793396,
+  "ROC_AUC": 0.723881118881119,
+  "Brier": 0.1037279755042584,
+  "details": [
+    {
+      "fold": 1,
+      "inner_AP": 0.4969782506796985,
+      "best_params": {
+        "model__C": 0.29353508874803635,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 2,
+      "inner_AP": 0.47245178754559164,
+      "best_params": {
+        "model__C": 0.4885023394453072,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 3,
+      "inner_AP": 0.4937858373969984,
+      "best_params": {
+        "model__C": 0.41073852775652014,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 4,
+      "inner_AP": 0.4388302374248519,
+      "best_params": {
+        "model__C": 0.090363190440954,
+        "model__class_weight": "balanced"
+      }
+    },
+    {
+      "fold": 5,
+      "inner_AP": 0.44227330952463556,
+      "best_params": {
+        "model__C": 0.066035298822706,
+        "model__class_weight": null
+      }
+    }
+  ]
+}

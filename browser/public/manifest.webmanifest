@@ -1,0 +1,24 @@
+{
+  "name": "CWP Pneumonia Risk and Algorithm QC Console",
+  "short_name": "CWP QC Console",
+  "description": "Research deployment prototype for a frozen pneumonia prediction model and algorithm quality control.",
+  "start_url": "./#patient",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050810",
+  "theme_color": "#050810",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

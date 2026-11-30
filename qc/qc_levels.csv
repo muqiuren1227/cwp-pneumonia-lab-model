@@ -1,0 +1,17 @@
+id,scenario,expected_risk
+QC01,Real case: lowest predicted risk,2.5908092768637143e-05
+QC02,Real case: low predicted risk,0.0002383479103324
+QC03,Real case: just below threshold,0.0281347357208027
+QC04,Synthetic probe: just above threshold,0.0650941518634271
+QC05,Real case: median predicted risk,0.0015796513267883
+QC06,Real case: high predicted risk,0.9967128827735
+QC07,Real case: highest predicted risk,0.99969207823052
+QC08,Real case: extensive missingness,0.999655688558854
+QC09,Synthetic probe: cohort medians,0.0002352107111727
+QC10,Synthetic probe: low PA/ALB/RBP,0.0022717052943992
+QC11,Synthetic probe: high Mg/Na/TCO₂,0.002043429129539
+QC12,Synthetic probe: low Mg/Na/TCO₂,0.0004497999171692
+QC13,Synthetic probe: 25% features missing,0.2183665038370412
+QC14,Synthetic probe: 50% features missing,0.7917294335861961
+QC15,Synthetic probe: high CHE,0.0001713167346408
+QC16,Synthetic probe: low CHE,0.0003373480415387

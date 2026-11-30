@@ -1,0 +1,265 @@
+{
+  "protocol_name": "Development-only scenario-specific algorithm and threshold selection",
+  "locked_date": "2026-11-17",
+  "status": "locked_before_scenario_results",
+  "data": {
+    "path": "data/restricted/development.xlsx",
+    "n_rows": 1143,
+    "n_events": 143,
+    "n_nonevents": 1000,
+    "features": [
+      "A/G Ratio",
+      "AFU",
+      "GGT",
+      "ALB",
+      "TC",
+      "CHE",
+      "LDL-C",
+      "TCO₂",
+      "Ca",
+      "CG",
+      "TG",
+      "HDL-C",
+      "ALT",
+      "AST",
+      "Cr",
+      "VLDL",
+      "K",
+      "ALP",
+      "P",
+      "Cl",
+      "Mg",
+      "Na",
+      "UA",
+      "TP",
+      "PA",
+      "LDH",
+      "TBA",
+      "ADA",
+      "GR",
+      "TBIL",
+      "DBIL",
+      "C1q",
+      "RBP",
+      "sdLDL-C",
+      "ApoAⅠ",
+      "ApoB",
+      "ApoE",
+      "Lp(a)",
+      "SI",
+      "GLOB",
+      "WBC",
+      "P-LCR",
+      "MONO%",
+      "MONO#",
+      "RBC",
+      "RDW",
+      "MCV",
+      "HCT",
+      "LYM%",
+      "LYM#",
+      "MCH",
+      "MCHC",
+      "BASO%",
+      "BASO#",
+      "EOS%",
+      "EOS#",
+      "HGB",
+      "PLT",
+      "PDW",
+      "MPV",
+      "PCT",
+      "NEU%",
+      "NEU#"
+    ],
+    "outcome": "Diagnosis",
+    "positive_label": 1,
+    "external_ward_4_use": "prohibited_for_selection_tuning_thresholds_or_scene_recommendation"
+  },
+  "candidate_algorithms": [
+    "LightGBM",
+    "RandomForest",
+    "XGBoost",
+    "ExtraTrees",
+    "CatBoost",
+    "LASSO",
+    "Logistic"
+  ],
+  "hyperparameters": {
+    "source": "Existing fold-specific configurations selected by inner average precision only",
+    "files": {
+      "LightGBM": {
+        "file": "model/nested_fold_configs/LightGBM_nested.json",
+        "sha256": "a18733d183205862be30671f6420755955e22fc3a7376df36dfab82a8606866c"
+      },
+      "RandomForest": {
+        "file": "model/nested_fold_configs/RandomForest_nested.json",
+        "sha256": "f899dadc175706cc3892d153b50b394fbc72131549d7910770dd3f9126db83b1"
+      },
+      "XGBoost": {
+        "file": "model/nested_fold_configs/XGBoost_nested.json",
+        "sha256": "e0b962b2f63a2cc14e38f9922f2859d3064b19947cc387713905618730928d1b"
+      },
+      "ExtraTrees": {
+        "file": "model/nested_fold_configs/ExtraTrees_nested.json",
+        "sha256": "8face49373083d2978608a6abf74cdd3a8438cd8d25f6c877c549e937db493f4"
+      },
+      "CatBoost": {
+        "file": "model/nested_fold_configs/CatBoost_nested.json",
+        "sha256": "56fb83a53485d453e6faa740ccfd7a19fd2dc54494b1f365415f7c5d73d0bd59"
+      },
+      "LASSO": {
+        "file": "model/nested_fold_configs/LASSO_nested.json",
+        "sha256": "99dfe29c34aa1da1bf9662d702dffcd333b7c484ddd7f315880201297f7334a3"
+      },
+      "Logistic": {
+        "file": "model/nested_fold_configs/Logistic_nested.json",
+        "sha256": "e39b95350647f27702ab4a2b1bfdd9ee874ad5f34e3b5bbc5c8508c15fd2f254"
+      }
+    },
+    "scenario_based_retuning": false
+  },
+  "preprocessing": {
+    "LightGBM": "native missing-value handling; no imputation or scaling",
+    "XGBoost": "native missing-value handling; no imputation or scaling",
+    "CatBoost": "native missing-value handling; no imputation or scaling",
+    "RandomForest": "median imputation fitted within each training fold; no scaling",
+    "ExtraTrees": "median imputation fitted within each training fold; no scaling",
+    "LASSO": "median imputation and z-score standardization fitted within each training fold",
+    "Logistic": "median imputation and z-score standardization fitted within each training fold"
+  },
+  "nested_design": {
+    "outer_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=20261116)",
+    "inner_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=20261116 + outer_fold_number)",
+    "inner_predictions": "For each outer training set and algorithm, generate three-fold inner OOF risk scores using that outer fold’s locked hyperparameters.",
+    "selection": "Select algorithm and threshold using only inner OOF risk scores; refit the selected algorithm on the full outer training set; evaluate once on the outer held-out fold.",
+    "positive_rule": "predicted risk >= threshold"
+  },
+  "scenarios": {
+    "balanced": {
+      "constraint": "none",
+      "threshold_objective": "maximize Youden J = sensitivity + specificity - 1",
+      "threshold_ties": [
+        "higher min(sensitivity, specificity)",
+        "higher threshold"
+      ],
+      "algorithm_objective": "maximize inner Youden J at the algorithm-specific selected threshold",
+      "algorithm_ties": [
+        "higher min(sensitivity, specificity)",
+        "higher inner average precision",
+        "fixed candidate order"
+      ]
+    },
+    "high_sensitivity": {
+      "constraint": "inner sensitivity >= 0.90",
+      "threshold_objective": "among feasible thresholds, maximize specificity",
+      "threshold_ties": [
+        "higher sensitivity",
+        "higher threshold"
+      ],
+      "algorithm_objective": "maximize inner specificity at the algorithm-specific selected threshold",
+      "algorithm_ties": [
+        "higher sensitivity",
+        "higher inner average precision",
+        "fixed candidate order"
+      ]
+    },
+    "high_specificity": {
+      "constraint": "inner specificity >= 0.90",
+      "threshold_objective": "among feasible thresholds, maximize sensitivity",
+      "threshold_ties": [
+        "higher specificity",
+        "lower threshold"
+      ],
+      "algorithm_objective": "maximize inner sensitivity at the algorithm-specific selected threshold",
+      "algorithm_ties": [
+        "higher specificity",
+        "higher inner average precision",
+        "fixed candidate order"
+      ]
+    },
+    "distinct_algorithms_required": false
+  },
+  "evaluation": {
+    "primary": [
+      "sensitivity",
+      "specificity"
+    ],
+    "secondary": [
+      "PPV",
+      "NPV",
+      "F1",
+      "MCC",
+      "balanced_accuracy",
+      "Youden_J",
+      "predicted_positive_fraction",
+      "average_precision",
+      "ROC_AUC",
+      "Brier_score"
+    ],
+    "calibration_descriptive": [
+      "calibration_in_the_large",
+      "calibration_slope"
+    ],
+    "uncertainty": "2000 ordinary patient-level bootstrap resamples of fixed nested outer OOF risk scores and fold-specific decisions; percentile 95% intervals; no model refitting",
+    "stability": [
+      "algorithm selection counts across five outer folds",
+      "fold-wise threshold range",
+      "fold-wise sensitivity and specificity range"
+    ],
+    "interpretation": "Inner targets are selection constraints, not guaranteed outer performance. No requirement that scenarios select different algorithms. Results are development-only methodological evidence and do not create a final clinical recommendation."
+  },
+  "software": {
+    "python": "3.12",
+    "scikit_learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.0.5",
+    "catboost": "1.2.8"
+  },
+  "random_seed": 20261116,
+  "bootstrap_seed": 20261117,
+  "fixed_estimator_settings": {
+    "LightGBM": {
+      "objective": "binary",
+      "random_state": 20261116,
+      "n_jobs": 1,
+      "verbosity": -1
+    },
+    "XGBoost": {
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "random_state": 20261116,
+      "n_jobs": 1,
+      "tree_method": "hist"
+    },
+    "CatBoost": {
+      "random_seed": 20261116,
+      "verbose": 0,
+      "thread_count": 1,
+      "loss_function": "Logloss",
+      "allow_writing_files": false
+    },
+    "RandomForest": {
+      "n_estimators": 500,
+      "random_state": 20261116,
+      "n_jobs": 1
+    },
+    "ExtraTrees": {
+      "n_estimators": 500,
+      "random_state": 20261116,
+      "n_jobs": 1
+    },
+    "LASSO": {
+      "penalty": "l1",
+      "solver": "liblinear",
+      "max_iter": 5000,
+      "random_state": 20261116
+    },
+    "Logistic": {
+      "penalty": "l2",
+      "solver": "liblinear",
+      "max_iter": 5000,
+      "random_state": 20261116
+    }
+  }
+}

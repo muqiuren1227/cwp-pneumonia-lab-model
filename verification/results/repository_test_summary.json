@@ -1,0 +1,172 @@
+{
+  "archive_version": "1.0.0",
+  "test_date": "2026-11-30",
+  "overall_public_status": "PASS",
+  "environment": {
+    "python": "3.12",
+    "node": "20.20.2",
+    "npm": "11.19.0",
+    "vite": "7.3.0",
+    "typescript": "5.9.3",
+    "lightgbm": "4.6.0",
+    "scikit_learn": "1.7.2"
+  },
+  "tests": {
+    "browser_production_build": {
+      "status": "PASS",
+      "note": "TypeScript and Vite production build completed; large-chunk advisory only. Tested with preinstalled package versions matching package-lock.json."
+    },
+    "browser_eslint": {
+      "status": "PASS"
+    },
+    "clean_npm_ci": {
+      "status": "ENVIRONMENT_TIMEOUT",
+      "note": "Fresh npm installation repeatedly exceeded sandbox filesystem deadlines; this is not reported as a clean-install pass. The included GitHub workflow runs npm ci on a clean runner."
+    },
+    "public_browser_numerical_verification": {
+      "status": "PASS",
+      "cases": 20,
+      "qcLevels": 16,
+      "syntheticProbes": 4,
+      "maxRiskScoreDifference": 2.7755575615628914e-17,
+      "maxRiskCase": "QC13",
+      "maxQcRiskDifference": 2.7755575615628914e-17,
+      "shapCases": 20,
+      "maxShapAdditivityError": 2.7533531010703882e-14,
+      "maxShapReferenceDifference": 8.881784197001252e-16,
+      "maxShapCase": "QC01",
+      "numericalTolerance": 1e-12,
+      "elapsedSeconds": 0.249
+    },
+    "locked_python_qc": {
+      "status": "PASS",
+      "levels": 16,
+      "tolerance": 1e-06,
+      "threshold": 0.0601955157147423,
+      "max_absolute_deviation": 1.1102230246251565e-16,
+      "model_sha256": "29d132b4d68ae3d9048011f4583cfc874e6654250a53714dea1bd20baaa2c5da"
+    },
+    "simulation_90day": {
+      "status": "PASS",
+      "tolerance": 1e-06,
+      "model_sha256": "29d132b4d68ae3d9048011f4583cfc874e6654250a53714dea1bd20baaa2c5da",
+      "repeat_max_abs_deviation": 0.0,
+      "uncontrolled_refit": {
+        "affected_levels": 16,
+        "affected_ids": [
+          "QC01",
+          "QC02",
+          "QC03",
+          "QC04",
+          "QC05",
+          "QC06",
+          "QC07",
+          "QC08",
+          "QC09",
+          "QC10",
+          "QC11",
+          "QC12",
+          "QC13",
+          "QC14",
+          "QC15",
+          "QC16"
+        ],
+        "max_abs_deviation": 0.9437863474400748,
+        "classification_flips": 2,
+        "flip_ids": [
+          "QC04",
+          "QC06"
+        ]
+      },
+      "days": 90,
+      "baseline_days_in_control": 83,
+      "incident_days_detected": 7,
+      "incident_days": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "archived_log_comparison": {
+        "rows": 1440,
+        "max_expected_risk_difference": 0.0,
+        "max_observed_risk_difference": 1.1102230246251565e-16,
+        "status_mismatches": 0,
+        "incident_mismatches": 0
+      }
+    },
+    "browser_model_export": {
+      "status": "PASS",
+      "trees": 400,
+      "features": 63,
+      "structural_identity": true
+    },
+    "python_syntax_compile": {
+      "status": "PASS"
+    },
+    "restricted_lightgbm_nested": {
+      "status": "PASS",
+      "bootstrap": "0 for targeted check",
+      "metrics": {
+        "AP": 0.5154188644615408,
+        "ROC_AUC": 0.7898671328671328,
+        "Brier": 0.08824067603206803
+      },
+      "threshold": 0.0601955157147423,
+      "max_inner_AP_absolute_difference": 0.0
+    },
+    "restricted_frozen_refit": {
+      "status": "PASS",
+      "development_max_absolute_risk_difference": 0.0,
+      "joblib_sha256_match": false,
+      "note": "Identical numerical outputs; newly serialized joblib hash differed."
+    },
+    "restricted_cross_campus_validation": {
+      "status": "PASS",
+      "bootstrap_iterations": 2000,
+      "metrics": {
+        "n": 303,
+        "events": 62,
+        "TP": 42,
+        "FN": 20,
+        "TN": 165,
+        "FP": 76,
+        "sensitivity": 0.6774193548387096,
+        "specificity": 0.6846473029045643,
+        "PPV": 0.3559322033898305,
+        "NPV": 0.8918918918918919,
+        "F1": 0.4666666666666667,
+        "MCC": 0.29954772889625436,
+        "balanced_accuracy": 0.681033328871637,
+        "Youden_J": 0.36206665774327407,
+        "predicted_positive_fraction": 0.38943894389438943,
+        "AP": 0.5448722147840945,
+        "ROC_AUC": 0.7315620398875652,
+        "Brier": 0.1503177057892551
+      },
+      "note": "Point estimates matched archived values. Newly seeded bootstrap intervals are an implementation check and are not asserted to reproduce every archived interval endpoint."
+    },
+    "restricted_shap": {
+      "status": "PASS",
+      "max_absolute_difference_from_archived_importance": 9.71445146547012e-17
+    },
+    "all_seven_algorithm_nested_rerun": {
+      "status": "NOT_RUN",
+      "reason": "Full all-algorithm rerun was not claimed; LightGBM was tested exactly."
+    },
+    "scenario_full_rerun": {
+      "status": "NOT_RUN",
+      "reason": "Portable workflow compiled and aggregate artifacts retained; no new scenario results were generated."
+    }
+  },
+  "privacy": {
+    "original_admission_database_included": false,
+    "record_level_prediction_arrays_included": false,
+    "record_level_outcomes_included": false,
+    "direct_patient_identifiers_included": false,
+    "credentials_included": false
+  }
+}

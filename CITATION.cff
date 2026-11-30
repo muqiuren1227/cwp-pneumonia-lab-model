@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or model archive, please cite the associated manuscript and the specific archived version."
+title: "CWP pneumonia laboratory-model reproducibility archive"
+type: software
+version: 1.0.0
+date-released: 2026-11-30
+# RELEASE TASK: replace this partial corresponding-author entry with the complete,
+# approved author list and ORCID identifiers before public release or Zenodo import.
+authors:
+  - family-names: Guo
+    given-names: Yi
+    email: dolmguoyi@xzhmu.edu.cn
+abstract: "Frozen LightGBM model, research-use browser implementation, numerical verification, algorithm QC, simulation, and analysis workflows for identifying pneumonia in coal workers' pneumoconiosis using routine laboratory measurements."
+keywords:
+  - coal workers' pneumoconiosis
+  - pneumonia
+  - laboratory medicine
+  - LightGBM
+  - algorithm quality control
+# RELEASE TASK: add repository-code and the real version DOI after they exist.
+# repository-code: "https://actual-repository-url"
+# doi: "actual-version-DOI"

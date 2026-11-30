@@ -1,0 +1,58 @@
+{
+  "model": "ExtraTrees",
+  "AP": 0.49388429806257106,
+  "ROC_AUC": 0.7917132867132868,
+  "Brier": 0.09876508182305394,
+  "details": [
+    {
+      "fold": 1,
+      "inner_AP": 0.5922056845152481,
+      "best_params": {
+        "model__min_samples_leaf": 5,
+        "model__max_features": 0.5,
+        "model__max_depth": null,
+        "model__class_weight": "balanced"
+      }
+    },
+    {
+      "fold": 2,
+      "inner_AP": 0.5380800240113429,
+      "best_params": {
+        "model__min_samples_leaf": 2,
+        "model__max_features": "sqrt",
+        "model__max_depth": 6,
+        "model__class_weight": "balanced"
+      }
+    },
+    {
+      "fold": 3,
+      "inner_AP": 0.556760812939127,
+      "best_params": {
+        "model__min_samples_leaf": 2,
+        "model__max_features": 0.5,
+        "model__max_depth": null,
+        "model__class_weight": "balanced"
+      }
+    },
+    {
+      "fold": 4,
+      "inner_AP": 0.5117627312761116,
+      "best_params": {
+        "model__min_samples_leaf": 5,
+        "model__max_features": 0.5,
+        "model__max_depth": 10,
+        "model__class_weight": null
+      }
+    },
+    {
+      "fold": 5,
+      "inner_AP": 0.5627419051258189,
+      "best_params": {
+        "model__min_samples_leaf": 2,
+        "model__max_features": 0.8,
+        "model__max_depth": 10,
+        "model__class_weight": "balanced"
+      }
+    }
+  ]
+}

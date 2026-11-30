@@ -1,0 +1,64 @@
+order,name,label,unit,group,min,q1,median,q3,max,missing
+1,A/G Ratio,Albumin/globulin ratio,ratio,Biochemistry & proteins,0.7,1.4,1.6,1.7,2.4,0
+2,AFU,α-L-fucosidase,U/L,Biochemistry & proteins,7.0,24.0,28.0,33.0,62.0,14
+3,GGT,γ-glutamyl transferase,U/L,Biochemistry & proteins,7.0,18.0,25.0,37.0,389.0,0
+4,ALB,Albumin,g/L,Biochemistry & proteins,27.3,42.0,44.0,45.6,56.1,0
+5,TC,Total cholesterol,mmol/L,Lipids & lipoproteins,1.29,4.02,4.79,5.57,13.05,14
+6,CHE,Cholinesterase,U/L,Biochemistry & proteins,1196.0,8301.0,9655.0,11002.0,17354.0,8
+7,LDL-C,Low-density lipoprotein cholesterol,mmol/L,Lipids & lipoproteins,0.56,2.1,2.74,3.25,6.74,14
+8,TCO₂,Total carbon dioxide,mmol/L,Biochemistry & proteins,17.4,24.9,26.6,28.6,40.2,6
+9,Ca,Calcium,mmol/L,Biochemistry & proteins,1.87,2.2,2.27,2.33,2.73,12
+10,CG,Cholyglycine,mg/L,Biochemistry & proteins,0.1,0.9,1.2,1.6,27.9,14
+11,TG,Triglycerides,mmol/L,Lipids & lipoproteins,0.32,0.96,1.29,1.9,11.93,14
+12,HDL-C,High-density lipoprotein cholesterol,mmol/L,Lipids & lipoproteins,0.59,1.01,1.18,1.39,2.92,14
+13,ALT,Alanine aminotransferase,U/L,Biochemistry & proteins,6.0,13.0,17.0,24.0,254.0,0
+14,AST,Aspartate aminotransferase,U/L,Biochemistry & proteins,5.0,15.0,18.0,22.0,149.0,0
+15,Cr,Creatinine,μmol/L,Biochemistry & proteins,35.0,60.0,67.0,76.0,1201.0,3
+16,VLDL,Very-low-density lipoprotein cholesterol,mmol/L,Lipids & lipoproteins,0.15,0.44,0.59,0.86,5.42,14
+17,K,Potassium,mmol/L,Biochemistry & proteins,2.5,3.9,4.14,4.4,5.94,6
+18,ALP,Alkaline phosphatase,U/L,Biochemistry & proteins,36.0,64.0,78.0,94.0,432.0,0
+19,P,Phosphorus,mmol/L,Biochemistry & proteins,0.49,0.98,1.08,1.2,2.35,12
+20,Cl,Chloride,mmol/L,Biochemistry & proteins,89.0,101.2,103.0,104.8,110.2,6
+21,Mg,Magnesium,mmol/L,Biochemistry & proteins,0.63,0.83,0.87,0.92,1.26,12
+22,Na,Sodium,mmol/L,Biochemistry & proteins,131.5,139.1,140.6,141.9,146.7,6
+23,UA,Uric acid,μmol/L,Biochemistry & proteins,61.0,264.0,322.0,385.0,882.8,4
+24,TP,Total protein,g/L,Biochemistry & proteins,46.8,68.65,72.0,75.05,91.3,0
+25,PA,Prealbumin,mg/L,Biochemistry & proteins,63.0,228.0,263.0,300.0,562.0,2
+26,LDH,Lactate dehydrogenase,U/L,Biochemistry & proteins,80.0,160.0,177.0,199.0,1816.0,2
+27,TBA,Total bile acids,μmol/L,Biochemistry & proteins,0.4,2.7,4.2,6.7,85.5,2
+28,ADA,Adenosine deaminase,U/L,Biochemistry & proteins,4.4,9.5,11.3,13.9,54.6,14
+29,GR,Glutathione reductase,U/L,Biochemistry & proteins,34.7,54.9,61.5,69.9,147.8,14
+30,TBIL,Total bilirubin,μmol/L,Biochemistry & proteins,3.0,9.7,12.3,15.7,129.8,0
+31,DBIL,Direct bilirubin,μmol/L,Biochemistry & proteins,0.7,2.8,3.6,4.7,83.8,0
+32,C1q,Complement C1q,mg/dL,Biochemistry & proteins,10.4,17.4,19.2,21.4,35.8,11
+33,RBP,Retinol-binding protein,mg/L,Biochemistry & proteins,8.7,40.175000000000004,49.05,60.324999999999996,213.8,11
+34,sdLDL-C,Small dense LDL cholesterol,mmol/L,Lipids & lipoproteins,0.2167,0.59,0.88,1.245,4.0332,22
+35,ApoAⅠ,Apolipoprotein A-I,g/L,Lipids & lipoproteins,0.46,1.165,1.32,1.5,2.56,20
+36,ApoB,Apolipoprotein B,g/L,Lipids & lipoproteins,0.26,0.74,0.94,1.11,2.24,20
+37,ApoE,Apolipoprotein E,mg/L,Lipids & lipoproteins,1.7,31.01,39.2,49.1,340.0,22
+38,Lp(a),Lipoprotein(a),mg/dL,Lipids & lipoproteins,0.7,5.2,13.7,31.3,203.5,22
+39,SI,Serum iron,μmol/L,Biochemistry & proteins,2.2,15.0,19.0,23.45,44.8,12
+40,GLOB,Globulin,g/L,Biochemistry & proteins,14.3,25.45,28.0,30.7,43.7,0
+41,WBC,White blood cell count,×10⁹/L,Hematology,2.06,5.19,6.08,7.3,28.35,138
+42,P-LCR,Platelet large cell ratio,%,Hematology,10.9,23.0,28.2,33.3,60.7,145
+43,MONO%,Monocyte percentage,%,Hematology,0.4,6.5,7.7,9.1,42.1,138
+44,MONO#,Monocyte count,×10⁹/L,Hematology,0.02,0.38,0.48,0.6,5.45,138
+45,RBC,Red blood cell count,×10¹²/L,Hematology,1.4,4.45,4.78,5.11,7.1,138
+46,RDW,Red cell distribution width,%,Hematology,10.6,12.3,12.7,13.2,20.6,138
+47,MCV,Mean corpuscular volume,fL,Hematology,69.3,90.2,92.6,95.6,127.9,138
+48,HCT,Hematocrit,%,Hematology,17.9,41.5,44.5,47.2,54.9,138
+49,LYM%,Lymphocyte percentage,%,Hematology,1.7,25.3,31.8,37.7,70.2,138
+50,LYM#,Lymphocyte count,×10⁹/L,Hematology,0.26,1.49,1.9,2.36,5.62,138
+51,MCH,Mean corpuscular hemoglobin,pg,Hematology,20.5,29.9,30.9,31.9,45.0,138
+52,MCHC,Mean corpuscular hemoglobin concentration,g/L,Hematology,272.0,326.0,333.0,339.0,373.0,138
+53,BASO%,Basophil percentage,%,Hematology,0.0,0.3,0.5,0.7,1.5,138
+54,BASO#,Basophil count,×10⁹/L,Hematology,0.0,0.02,0.03,0.04,0.11,138
+55,EOS%,Eosinophil percentage,%,Hematology,0.0,1.3,2.1,3.2,33.0,138
+56,EOS#,Eosinophil count,×10⁹/L,Hematology,0.0,0.07,0.13,0.2,3.09,138
+57,HGB,Hemoglobin,g/L,Hematology,63.0,137.0,149.0,158.0,190.0,138
+58,PLT,Platelet count,×10⁹/L,Hematology,49.0,177.0,207.0,244.0,469.0,138
+59,PDW,Platelet distribution width,fL,Hematology,8.4,11.0,12.4,14.0,24.1,145
+60,MPV,Mean platelet volume,fL,Hematology,8.1,9.8,10.4,11.0,14.8,145
+61,PCT,Plateletcrit,%,Hematology,0.06,0.18,0.22,0.25,0.45,144
+62,NEU%,Neutrophil percentage,%,Hematology,4.1,50.6,56.9,63.4,96.1,138
+63,NEU#,Neutrophil count,×10⁹/L,Hematology,0.09,2.75,3.43,4.24,27.25,138

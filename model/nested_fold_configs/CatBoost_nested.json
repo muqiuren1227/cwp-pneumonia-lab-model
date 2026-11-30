@@ -1,0 +1,63 @@
+{
+  "model": "CatBoost",
+  "AP": 0.4912395838565461,
+  "ROC_AUC": 0.788923076923077,
+  "Brier": 0.0850672451425322,
+  "details": [
+    {
+      "fold": 1,
+      "inner_AP": 0.60227640273613,
+      "best_params": {
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3,
+        "iterations": 200,
+        "depth": 6,
+        "auto_class_weights": "None"
+      }
+    },
+    {
+      "fold": 2,
+      "inner_AP": 0.5934996326273851,
+      "best_params": {
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "iterations": 400,
+        "depth": 4,
+        "auto_class_weights": "None"
+      }
+    },
+    {
+      "fold": 3,
+      "inner_AP": 0.5347570336851967,
+      "best_params": {
+        "learning_rate": 0.02,
+        "l2_leaf_reg": 3,
+        "iterations": 400,
+        "depth": 6,
+        "auto_class_weights": "Balanced"
+      }
+    },
+    {
+      "fold": 4,
+      "inner_AP": 0.5239679013569792,
+      "best_params": {
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 10,
+        "iterations": 400,
+        "depth": 6,
+        "auto_class_weights": "Balanced"
+      }
+    },
+    {
+      "fold": 5,
+      "inner_AP": 0.5548204575721483,
+      "best_params": {
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 1,
+        "iterations": 200,
+        "depth": 5,
+        "auto_class_weights": "None"
+      }
+    }
+  ]
+}
