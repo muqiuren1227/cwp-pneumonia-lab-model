@@ -1,0 +1,36 @@
+name: Public reproducibility checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.20.2
+          cache: npm
+          cache-dependency-path: browser/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: analysis/requirements-core.txt
+      - name: Build browser prototype
+        run: |
+          npm --prefix browser ci
+          npm --prefix browser run build
+      - name: Verify public browser and SHAP outputs
+        run: node verification/run_public_verification.mjs
+      - name: Install public Python dependencies
+        run: python -m pip install -r analysis/requirements-core.txt
+      - name: Run locked algorithm QC
+        run: python qc/run_locked_qc.py
+      - name: Reproduce 90-day QC simulation
+        run: python simulation/run_90day_qc_simulation.py
+      - name: Check browser model export
+        run: python analysis/export_browser_model.py
